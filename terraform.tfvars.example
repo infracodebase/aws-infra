@@ -1,0 +1,54 @@
+# Project Configuration
+project_name = "well-architected-app"
+environment  = "production"
+owner        = "platform-team"
+aws_region   = "us-west-2"
+
+# Network Configuration
+vpc_cidr                = "10.0.0.0/16"
+availability_zones      = ["us-west-2a", "us-west-2b"]
+public_subnet_cidrs     = ["10.0.1.0/24", "10.0.2.0/24"]
+private_subnet_cidrs    = ["10.0.10.0/24", "10.0.20.0/24"]
+
+# ECS Configuration
+ecs_cluster_name            = "well-architected-cluster"
+container_insights_enabled  = true
+
+# Auto Scaling Configuration
+min_capacity     = 2
+max_capacity     = 10
+desired_capacity = 4
+
+# Security Configuration
+enable_guardduty        = true
+enable_waf             = true
+ssl_certificate_arn    = ""  # Add your ACM certificate ARN here
+
+# Storage Configuration
+s3_bucket_versioning     = true
+s3_encryption_algorithm  = "AES256"
+efs_performance_mode     = "generalPurpose"
+efs_throughput_mode      = "provisioned"
+efs_provisioned_throughput = 100
+
+# Transfer Family Configuration
+sftp_users = [
+  {
+    username   = "data-scientist-1"
+    public_key = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ... your-public-key-here"
+    home_dir   = "data-scientist-1"
+  },
+  {
+    username   = "analyst-1"
+    public_key = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ... your-public-key-here"
+    home_dir   = "analyst-1"
+  }
+]
+
+# Monitoring Configuration
+cloudwatch_log_retention_days = 30
+enable_detailed_monitoring    = true
+
+# Cost Optimization
+enable_spot_instances = false  # Set to true for cost savings in non-production
+ec2_instance_types   = ["t3.medium", "t3.large", "m5.large"]

@@ -1,0 +1,48 @@
+# Development Environment Configuration
+project_name = "well-architected-app-dev"
+environment  = "development"
+owner        = "dev-team"
+aws_region   = "us-west-2"
+
+# Network Configuration (smaller CIDR for dev)
+vpc_cidr                = "10.1.0.0/16"
+availability_zones      = ["us-west-2a", "us-west-2b"]
+public_subnet_cidrs     = ["10.1.1.0/24", "10.1.2.0/24"]
+private_subnet_cidrs    = ["10.1.10.0/24", "10.1.20.0/24"]
+
+# ECS Configuration (reduced for dev)
+ecs_cluster_name            = "well-architected-dev-cluster"
+container_insights_enabled  = false  # Reduced for cost
+
+# Auto Scaling Configuration (smaller for dev)
+min_capacity     = 1
+max_capacity     = 4
+desired_capacity = 2
+
+# Security Configuration
+enable_guardduty        = false  # Disabled for dev to save costs
+enable_waf             = false   # Disabled for dev
+ssl_certificate_arn    = ""
+
+# Storage Configuration
+s3_bucket_versioning     = false  # Disabled for dev
+s3_encryption_algorithm  = "AES256"
+efs_performance_mode     = "generalPurpose"
+efs_throughput_mode      = "bursting"  # Cheaper for dev
+
+# Transfer Family Configuration (minimal for dev)
+sftp_users = [
+  {
+    username   = "dev-user"
+    public_key = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ... your-dev-key-here"
+    home_dir   = "dev"
+  }
+]
+
+# Monitoring Configuration (reduced retention for cost)
+cloudwatch_log_retention_days = 7
+enable_detailed_monitoring    = false
+
+# Cost Optimization (enabled for dev)
+enable_spot_instances = true
+ec2_instance_types   = ["t3.micro", "t3.small", "t3.medium"]
