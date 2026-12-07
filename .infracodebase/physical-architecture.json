@@ -1,5 +1,469 @@
 {
   "name": "Physical Architecture",
-  "nodes": [],
-  "edges": []
+  "nodes": [
+    {
+      "id": "users",
+      "label": "Users",
+      "x": 490,
+      "y": 0,
+      "icon": "aws/general/users.png",
+      "subtitle": "Internet clients"
+    },
+    {
+      "id": "aws_cloud",
+      "label": "AWS Cloud",
+      "x": 0,
+      "y": 300,
+      "icon": "aws/aws.png",
+      "subtitle": "us-west-2",
+      "type": "container",
+      "width": 2420,
+      "height": 1860
+    },
+    {
+      "id": "route53",
+      "label": "Route 53",
+      "x": 1150,
+      "y": 90,
+      "icon": "aws/network/route-53-hosted-zone.png",
+      "subtitle": "example.com (production only)",
+      "parentId": "aws_cloud"
+    },
+    {
+      "id": "shield",
+      "label": "Shield Advanced",
+      "x": 90,
+      "y": 520,
+      "icon": "aws/security/shield-advanced.png",
+      "subtitle": "ALB protection (production only)",
+      "parentId": "aws_cloud"
+    },
+    {
+      "id": "waf",
+      "label": "AWS WAF",
+      "x": 90,
+      "y": 770,
+      "icon": "aws/security/waf.png",
+      "subtitle": "Web ACL",
+      "parentId": "aws_cloud"
+    },
+    {
+      "id": "acm",
+      "label": "Certificate Manager",
+      "x": 90,
+      "y": 1020,
+      "icon": "aws/security/certificate-manager.png",
+      "subtitle": "ALB TLS certificate",
+      "parentId": "aws_cloud"
+    },
+    {
+      "id": "s3_alb_logs",
+      "label": "S3 ALB Logs",
+      "x": 90,
+      "y": 1270,
+      "icon": "aws/storage/simple-storage-service-s3-bucket.png",
+      "subtitle": "Access logs bucket",
+      "parentId": "aws_cloud"
+    },
+    {
+      "id": "vpc",
+      "label": "VPC",
+      "x": 310,
+      "y": 340,
+      "icon": "aws/network/vpc.png",
+      "subtitle": "10.0.0.0/16",
+      "parentId": "aws_cloud",
+      "type": "container",
+      "width": 1360,
+      "height": 1180
+    },
+    {
+      "id": "igw",
+      "label": "Internet Gateway",
+      "x": 180,
+      "y": 90,
+      "icon": "aws/network/internet-gateway.png",
+      "parentId": "vpc"
+    },
+    {
+      "id": "flow_logs",
+      "label": "VPC Flow Logs",
+      "x": 1150,
+      "y": 90,
+      "icon": "aws/network/vpc-flow-logs.png",
+      "subtitle": "All traffic",
+      "parentId": "vpc"
+    },
+    {
+      "id": "s3_endpoint",
+      "label": "S3 Gateway Endpoint",
+      "x": 1150,
+      "y": 430,
+      "icon": "aws/network/endpoint.png",
+      "subtitle": "Private route tables",
+      "parentId": "vpc"
+    },
+    {
+      "id": "public_subnets",
+      "label": "Public Subnets",
+      "x": 90,
+      "y": 340,
+      "icon": "aws/network/public-subnet.png",
+      "subtitle": "10.0.1.0/24, 10.0.2.0/24 (2 AZs)",
+      "parentId": "vpc",
+      "type": "container",
+      "width": 960,
+      "height": 330
+    },
+    {
+      "id": "alb",
+      "label": "Application Load Balancer",
+      "x": 90,
+      "y": 90,
+      "icon": "aws/network/elb-application-load-balancer.png",
+      "subtitle": "HTTPS 443, HTTP redirect",
+      "parentId": "public_subnets"
+    },
+    {
+      "id": "nat",
+      "label": "NAT Gateways",
+      "x": 530,
+      "y": 90,
+      "icon": "aws/network/nat-gateway.png",
+      "subtitle": "One per AZ",
+      "parentId": "public_subnets"
+    },
+    {
+      "id": "nlb",
+      "label": "Network Load Balancer",
+      "x": 750,
+      "y": 90,
+      "icon": "aws/network/elb-network-load-balancer.png",
+      "subtitle": "SFTP TCP 22",
+      "parentId": "public_subnets"
+    },
+    {
+      "id": "private_subnets",
+      "label": "Private Subnets",
+      "x": 90,
+      "y": 760,
+      "icon": "aws/network/private-subnet.png",
+      "subtitle": "10.0.10.0/24, 10.0.20.0/24 (2 AZs)",
+      "parentId": "vpc",
+      "type": "container",
+      "width": 960,
+      "height": 330
+    },
+    {
+      "id": "ecs",
+      "label": "ECS Service",
+      "x": 90,
+      "y": 90,
+      "icon": "aws/compute/fargate.png",
+      "subtitle": "web-app on Fargate",
+      "parentId": "private_subnets"
+    },
+    {
+      "id": "efs",
+      "label": "EFS File System",
+      "x": 310,
+      "y": 90,
+      "icon": "aws/storage/efs-standard-primary-bg.png",
+      "subtitle": "Mount targets per AZ",
+      "parentId": "private_subnets"
+    },
+    {
+      "id": "asg",
+      "label": "EC2 Auto Scaling Group",
+      "x": 530,
+      "y": 90,
+      "icon": "aws/compute/ec2-auto-scaling.png",
+      "subtitle": "ECS container instances",
+      "parentId": "private_subnets"
+    },
+    {
+      "id": "transfer",
+      "label": "Transfer Family",
+      "x": 750,
+      "y": 90,
+      "icon": "aws/migration/transfer-for-sftp.png",
+      "subtitle": "SFTP server (VPC endpoint)",
+      "parentId": "private_subnets"
+    },
+    {
+      "id": "ecr",
+      "label": "ECR Repository",
+      "x": 490,
+      "y": 1620,
+      "icon": "aws/compute/elastic-container-service-container.png",
+      "subtitle": "Container images",
+      "parentId": "aws_cloud"
+    },
+    {
+      "id": "datasync",
+      "label": "DataSync",
+      "x": 710,
+      "y": 1620,
+      "icon": "aws/migration/datasync.png",
+      "subtitle": "EFS source location",
+      "parentId": "aws_cloud"
+    },
+    {
+      "id": "kms_efs",
+      "label": "KMS Key",
+      "x": 930,
+      "y": 1620,
+      "icon": "aws/security/key-management-service.png",
+      "subtitle": "EFS encryption",
+      "parentId": "aws_cloud"
+    },
+    {
+      "id": "ssm",
+      "label": "SSM Parameter",
+      "x": 1150,
+      "y": 1620,
+      "icon": "aws/management/systems-manager-parameter-store.png",
+      "subtitle": "App config SecureString",
+      "parentId": "aws_cloud"
+    },
+    {
+      "id": "cloudwatch",
+      "label": "CloudWatch",
+      "x": 1770,
+      "y": 430,
+      "icon": "aws/management/cloudwatch.png",
+      "subtitle": "Logs, alarms, dashboard",
+      "parentId": "aws_cloud"
+    },
+    {
+      "id": "sns",
+      "label": "SNS Alerts",
+      "x": 1990,
+      "y": 430,
+      "icon": "aws/integration/simple-notification-service-sns-topic.png",
+      "subtitle": "Alarm notifications",
+      "parentId": "aws_cloud"
+    },
+    {
+      "id": "eventbridge",
+      "label": "EventBridge Rule",
+      "x": 1770,
+      "y": 680,
+      "icon": "aws/integration/eventbridge-rule.png",
+      "subtitle": "S3 events",
+      "parentId": "aws_cloud"
+    },
+    {
+      "id": "cloudtrail",
+      "label": "CloudTrail",
+      "x": 1990,
+      "y": 680,
+      "icon": "aws/management/cloudtrail.png",
+      "subtitle": "Management and S3 data events",
+      "parentId": "aws_cloud"
+    },
+    {
+      "id": "s3_cloudtrail",
+      "label": "S3 CloudTrail Logs",
+      "x": 2210,
+      "y": 680,
+      "icon": "aws/storage/simple-storage-service-s3-bucket.png",
+      "parentId": "aws_cloud"
+    },
+    {
+      "id": "guardduty",
+      "label": "GuardDuty",
+      "x": 1770,
+      "y": 930,
+      "icon": "aws/security/guardduty.png",
+      "subtitle": "Detector",
+      "parentId": "aws_cloud"
+    },
+    {
+      "id": "config",
+      "label": "AWS Config",
+      "x": 1990,
+      "y": 930,
+      "icon": "aws/management/config.png",
+      "subtitle": "Configuration recorder",
+      "parentId": "aws_cloud"
+    },
+    {
+      "id": "s3_config",
+      "label": "S3 Config Logs",
+      "x": 2210,
+      "y": 930,
+      "icon": "aws/storage/simple-storage-service-s3-bucket.png",
+      "parentId": "aws_cloud"
+    },
+    {
+      "id": "s3_ingestion",
+      "label": "S3 File Ingestion",
+      "x": 1770,
+      "y": 1190,
+      "icon": "aws/storage/simple-storage-service-s3-bucket.png",
+      "subtitle": "SFTP uploads",
+      "parentId": "aws_cloud"
+    },
+    {
+      "id": "s3_main",
+      "label": "S3 App Data",
+      "x": 1990,
+      "y": 1190,
+      "icon": "aws/storage/simple-storage-service-s3-bucket-with-objects.png",
+      "subtitle": "Main bucket",
+      "parentId": "aws_cloud"
+    },
+    {
+      "id": "s3_analytics",
+      "label": "S3 Analytics",
+      "x": 2210,
+      "y": 1190,
+      "icon": "aws/storage/simple-storage-service-s3-bucket.png",
+      "parentId": "aws_cloud"
+    },
+    {
+      "id": "kms_s3",
+      "label": "KMS Key",
+      "x": 1990,
+      "y": 1440,
+      "icon": "aws/security/key-management-service.png",
+      "subtitle": "S3 encryption",
+      "parentId": "aws_cloud"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-users-igw",
+      "source": "users",
+      "target": "igw",
+      "label": "HTTPS"
+    },
+    {
+      "id": "e-igw-alb",
+      "source": "igw",
+      "target": "alb",
+      "label": "HTTPS 443"
+    },
+    {
+      "id": "e-alb-ecs",
+      "source": "alb",
+      "target": "ecs",
+      "label": "forwards to"
+    },
+    {
+      "id": "e-users-route53",
+      "source": "users",
+      "target": "route53",
+      "label": "DNS"
+    },
+    {
+      "id": "e-route53-nlb",
+      "source": "route53",
+      "target": "nlb",
+      "label": "CNAME sftp"
+    },
+    {
+      "id": "e-waf-alb",
+      "source": "waf",
+      "target": "alb",
+      "label": "protects"
+    },
+    {
+      "id": "e-shield-alb",
+      "source": "shield",
+      "target": "alb",
+      "label": "protects"
+    },
+    {
+      "id": "e-acm-alb",
+      "source": "acm",
+      "target": "alb",
+      "label": "TLS cert"
+    },
+    {
+      "id": "e-alb-s3_alb_logs",
+      "source": "alb",
+      "target": "s3_alb_logs",
+      "label": "access logs"
+    },
+    {
+      "id": "e-ecs-efs",
+      "source": "ecs",
+      "target": "efs",
+      "label": "NFS 2049"
+    },
+    {
+      "id": "e-datasync-efs",
+      "source": "datasync",
+      "target": "efs",
+      "label": "reads from"
+    },
+    {
+      "id": "e-efs-kms_efs",
+      "source": "efs",
+      "target": "kms_efs",
+      "label": "encrypted by"
+    },
+    {
+      "id": "e-transfer-s3_ingestion",
+      "source": "transfer",
+      "target": "s3_ingestion",
+      "label": "stores uploads"
+    },
+    {
+      "id": "e-s3_endpoint-s3_main",
+      "source": "s3_endpoint",
+      "target": "s3_main",
+      "label": "private access"
+    },
+    {
+      "id": "e-flow_logs-cloudwatch",
+      "source": "flow_logs",
+      "target": "cloudwatch",
+      "label": "logs to"
+    },
+    {
+      "id": "e-cloudwatch-sns",
+      "source": "cloudwatch",
+      "target": "sns",
+      "label": "alarms"
+    },
+    {
+      "id": "e-eventbridge-cloudwatch",
+      "source": "eventbridge",
+      "target": "cloudwatch",
+      "label": "logs to"
+    },
+    {
+      "id": "e-cloudtrail-s3_cloudtrail",
+      "source": "cloudtrail",
+      "target": "s3_cloudtrail",
+      "label": "writes to"
+    },
+    {
+      "id": "e-config-s3_config",
+      "source": "config",
+      "target": "s3_config",
+      "label": "delivers to"
+    },
+    {
+      "id": "e-s3_ingestion-kms_s3",
+      "source": "s3_ingestion",
+      "target": "kms_s3",
+      "label": "SSE-KMS"
+    },
+    {
+      "id": "e-s3_main-kms_s3",
+      "source": "s3_main",
+      "target": "kms_s3",
+      "label": "SSE-KMS"
+    },
+    {
+      "id": "e-s3_analytics-kms_s3",
+      "source": "s3_analytics",
+      "target": "kms_s3",
+      "label": "SSE-KMS"
+    }
+  ]
 }
