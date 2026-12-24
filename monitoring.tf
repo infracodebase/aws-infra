@@ -70,14 +70,12 @@ resource "aws_s3_bucket_versioning" "cloudtrail" {
   }
 }
 
-resource "aws_s3_bucket_encryption" "cloudtrail" {
+resource "aws_s3_bucket_server_side_encryption_configuration" "cloudtrail" {
   bucket = aws_s3_bucket.cloudtrail.id
 
-  server_side_encryption_configuration {
-    rule {
-      apply_server_side_encryption_by_default {
-        sse_algorithm = "AES256"
-      }
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
     }
   }
 }
@@ -299,6 +297,16 @@ resource "aws_s3_bucket" "config" {
   }
 }
 
+resource "aws_s3_bucket_server_side_encryption_configuration" "config" {
+  bucket = aws_s3_bucket.config.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
+  }
+}
+
 resource "aws_s3_bucket_policy" "config" {
   bucket = aws_s3_bucket.config.id
 
@@ -410,12 +418,12 @@ resource "aws_ecr_lifecycle_policy" "main" {
 
 # Systems Manager Parameter Store for configuration
 resource "aws_ssm_parameter" "app_config" {
-  name  = "/${var.project_name}/config/app-settings"
-  type  = "SecureString"
+  name = "/${var.project_name}/config/app-settings"
+  type = "SecureString"
   value = jsonencode({
     database_url = "placeholder"
-    api_key     = "placeholder"
-    environment = var.environment
+    api_key      = "placeholder"
+    environment  = var.environment
   })
 
   tags = {
