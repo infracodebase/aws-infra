@@ -23,6 +23,14 @@ resource "aws_s3_bucket" "main" {
   }
 }
 
+resource "aws_s3_bucket_ownership_controls" "main" {
+  bucket = aws_s3_bucket.main.id
+
+  rule {
+    object_ownership = "BucketOwnerEnforced"
+  }
+}
+
 resource "aws_s3_bucket_versioning" "main" {
   bucket = aws_s3_bucket.main.id
   versioning_configuration {
@@ -93,6 +101,14 @@ resource "aws_s3_bucket" "file_ingestion" {
   }
 }
 
+resource "aws_s3_bucket_ownership_controls" "file_ingestion" {
+  bucket = aws_s3_bucket.file_ingestion.id
+
+  rule {
+    object_ownership = "BucketOwnerEnforced"
+  }
+}
+
 resource "aws_s3_bucket_versioning" "file_ingestion" {
   bucket = aws_s3_bucket.file_ingestion.id
   versioning_configuration {
@@ -130,6 +146,14 @@ resource "aws_s3_bucket" "analytics" {
 
   tags = {
     Name = "${var.project_name}-analytics-bucket"
+  }
+}
+
+resource "aws_s3_bucket_ownership_controls" "analytics" {
+  bucket = aws_s3_bucket.analytics.id
+
+  rule {
+    object_ownership = "BucketOwnerEnforced"
   }
 }
 
