@@ -21,12 +21,7 @@ resource "aws_efs_file_system" "main" {
   encrypted        = true
   kms_key_id       = aws_kms_key.efs.arn
 
-  dynamic "provisioned_throughput_in_mibps" {
-    for_each = var.efs_throughput_mode == "provisioned" ? [var.efs_provisioned_throughput] : []
-    content {
-      provisioned_throughput_in_mibps = provisioned_throughput_in_mibps.value
-    }
-  }
+  provisioned_throughput_in_mibps = var.efs_throughput_mode == "provisioned" ? var.efs_provisioned_throughput : null
 
   lifecycle_policy {
     transition_to_ia = "AFTER_30_DAYS"
@@ -134,11 +129,11 @@ resource "aws_efs_file_system_policy" "main" {
     Version = "2012-10-17"
     Statement = [
       {
-        Sid    = "DenyInsecureTransport"
-        Effect = "Deny"
+        Sid       = "DenyInsecureTransport"
+        Effect    = "Deny"
         Principal = "*"
-        Action = "*"
-        Resource = aws_efs_file_system.main.arn
+        Action    = "*"
+        Resource  = aws_efs_file_system.main.arn
         Condition = {
           Bool = {
             "aws:SecureTransport" = "false"
@@ -178,7 +173,7 @@ resource "aws_cloudwatch_log_group" "efs_performance" {
 }
 
 # CloudWatch Metric Filters for EFS
-resource "aws_cloudwatch_metric_filter" "efs_throughput" {
+resource "aws_cloudwatch_log_metric_filter" "efs_throughput" {
   name           = "${var.project_name}-efs-throughput"
   log_group_name = aws_cloudwatch_log_group.efs_performance.name
   pattern        = "[timestamp, request_id, user_id = \"EFS\", ...]"

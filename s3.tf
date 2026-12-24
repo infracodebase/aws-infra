@@ -30,17 +30,15 @@ resource "aws_s3_bucket_versioning" "main" {
   }
 }
 
-resource "aws_s3_bucket_encryption" "main" {
+resource "aws_s3_bucket_server_side_encryption_configuration" "main" {
   bucket = aws_s3_bucket.main.id
 
-  server_side_encryption_configuration {
-    rule {
-      apply_server_side_encryption_by_default {
-        kms_master_key_id = aws_kms_key.s3.arn
-        sse_algorithm     = "aws:kms"
-      }
-      bucket_key_enabled = true
+  rule {
+    apply_server_side_encryption_by_default {
+      kms_master_key_id = aws_kms_key.s3.arn
+      sse_algorithm     = "aws:kms"
     }
+    bucket_key_enabled = true
   }
 }
 
@@ -60,6 +58,8 @@ resource "aws_s3_bucket_lifecycle_configuration" "main" {
     id     = "main_lifecycle"
     status = "Enabled"
 
+    filter {}
+
     expiration {
       days = 365
     }
@@ -77,10 +77,7 @@ resource "aws_s3_bucket_lifecycle_configuration" "main" {
 resource "aws_s3_bucket_notification" "main" {
   bucket = aws_s3_bucket.main.id
 
-  cloudwatch_configuration {
-    cloudwatch_configuration_id = "${var.project_name}-s3-events"
-    events                      = ["s3:ObjectCreated:*"]
-  }
+  eventbridge = true
 }
 
 # S3 bucket for file ingestion
@@ -100,17 +97,15 @@ resource "aws_s3_bucket_versioning" "file_ingestion" {
   }
 }
 
-resource "aws_s3_bucket_encryption" "file_ingestion" {
+resource "aws_s3_bucket_server_side_encryption_configuration" "file_ingestion" {
   bucket = aws_s3_bucket.file_ingestion.id
 
-  server_side_encryption_configuration {
-    rule {
-      apply_server_side_encryption_by_default {
-        kms_master_key_id = aws_kms_key.s3.arn
-        sse_algorithm     = "aws:kms"
-      }
-      bucket_key_enabled = true
+  rule {
+    apply_server_side_encryption_by_default {
+      kms_master_key_id = aws_kms_key.s3.arn
+      sse_algorithm     = "aws:kms"
     }
+    bucket_key_enabled = true
   }
 }
 
@@ -140,17 +135,15 @@ resource "aws_s3_bucket_versioning" "analytics" {
   }
 }
 
-resource "aws_s3_bucket_encryption" "analytics" {
+resource "aws_s3_bucket_server_side_encryption_configuration" "analytics" {
   bucket = aws_s3_bucket.analytics.id
 
-  server_side_encryption_configuration {
-    rule {
-      apply_server_side_encryption_by_default {
-        kms_master_key_id = aws_kms_key.s3.arn
-        sse_algorithm     = "aws:kms"
-      }
-      bucket_key_enabled = true
+  rule {
+    apply_server_side_encryption_by_default {
+      kms_master_key_id = aws_kms_key.s3.arn
+      sse_algorithm     = "aws:kms"
     }
+    bucket_key_enabled = true
   }
 }
 
@@ -220,10 +213,10 @@ resource "aws_s3_bucket_policy" "main" {
     Version = "2012-10-17"
     Statement = [
       {
-        Sid    = "DenyInsecureConnections"
-        Effect = "Deny"
+        Sid       = "DenyInsecureConnections"
+        Effect    = "Deny"
         Principal = "*"
-        Action = "s3:*"
+        Action    = "s3:*"
         Resource = [
           aws_s3_bucket.main.arn,
           "${aws_s3_bucket.main.arn}/*",
